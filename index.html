@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -180,7 +181,7 @@ Bảo hiểm 7,7%: <span id="idcardInsurance">0 VND</span>
 <div class="idcard-monthly-wrap">
 <div class="idcard-monthly-title">Số tiền đóng hằng tháng</div>
 <div class="idcard-monthly-text">
-Từ <strong id="idcardMonthlyMin">0 VND</strong>
+Từ  <strong id="idcardMonthlyMin">0 VND</strong>
 </div>
 <div class="idcard-monthly-note">
 <p>
@@ -299,8 +300,8 @@ function calcIDCard(){
   const receive=total/(1+insuranceRate/100);
   const insurance=total-receive;
 
-  // Mức đóng tham khảo tính từ lãi suất 31,5%/năm.
-  const minMonthly=idcardMonthlyPayment(total,tenure,0.315/12);
+  // Mức đóng tham khảo tính từ lãi suất 35%/năm.
+  const minMonthly=idcardMonthlyPayment(total,tenure,0.35/12);
 
   $('idcardLoanAmount').textContent=fmt(Math.round(total))+' VND';
   $('idcardTenureText').textContent=tenure+' tháng';
