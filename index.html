@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hệ thống tạm ngưng hoạt động</title>
+<title>CYBER SECURITY ALERT</title>
 
 <style>
 * {
@@ -14,144 +14,254 @@
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: radial-gradient(circle at center, #172b45, #080f1c 75%);
-    font-family: Arial, sans-serif;
-    color: white;
+    background: #030303;
+    color: #ff2525;
+    font-family: Consolas, monospace;
     overflow: hidden;
+    min-height: 100vh;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .35;
+    z-index: 0;
 }
 
 .container {
-    text-align: center;
-    padding: 30px 20px;
-    max-width: 650px;
-    width: 100%;
-}
-
-.gears {
     position: relative;
-    height: 150px;
-    margin-bottom: 25px;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
 }
 
-.gear {
-    position: absolute;
-    color: #f5a623;
-    animation: rotate 8s linear infinite;
+.warning {
+    border: 1px solid #ff1717;
+    padding: 8px 22px;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    animation: blink 1s infinite;
 }
 
-.gear.one {
-    font-size: 110px;
-    left: calc(50% - 85px);
-    top: 0;
-}
-
-.gear.two {
-    font-size: 75px;
-    left: calc(50% + 35px);
-    top: 55px;
-    animation-direction: reverse;
-    animation-duration: 6s;
-}
-
-@keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+.mask {
+    font-size: 105px;
+    filter: drop-shadow(0 0 20px red);
+    animation: pulse 2s infinite;
 }
 
 h1 {
-    color: #ffb547;
-    font-size: 27px;
-    margin-bottom: 20px;
-    text-transform: uppercase;
+    font-size: clamp(28px, 6vw, 48px);
+    color: #ff2020;
+    text-shadow: 0 0 15px red;
+    margin: 15px 0;
+    letter-spacing: 3px;
 }
 
-.message {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #d6e0ee;
+.subtitle {
+    color: #ff7777;
+    font-size: 15px;
     margin-bottom: 25px;
 }
 
-.highlight {
-    color: #ffb547;
-    font-weight: bold;
+.terminal {
+    width: min(600px, 95%);
+    height: 180px;
+    background: rgba(10,0,0,.85);
+    border: 1px solid #a80000;
+    padding: 15px;
+    text-align: left;
+    overflow: hidden;
+    box-shadow: 0 0 20px #500000;
 }
 
-.loading {
-    width: 55px;
-    height: 55px;
-    border: 5px solid rgba(255,255,255,0.15);
-    border-top: 5px solid #ffb547;
-    border-radius: 50%;
-    margin: 25px auto;
-    animation: spin 1s linear infinite;
+.terminal-title {
+    color: #ff3333;
+    border-bottom: 1px solid #550000;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
 }
 
-@keyframes spin {
-    to { transform: rotate(360deg); }
+#code {
+    color: #ff6868;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .status {
-    color: #45d6a0;
+    margin-top: 25px;
     font-size: 14px;
-    letter-spacing: 1px;
-    animation: blink 1.5s infinite;
+    color: #ff3030;
+    animation: blink .8s infinite;
 }
 
-@keyframes blink {
-    50% { opacity: 0.4; }
+.progress {
+    width: min(400px, 85%);
+    height: 8px;
+    background: #300000;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 40%;
+    background: red;
+    box-shadow: 0 0 15px red;
+    animation: loading 2s infinite alternate;
 }
 
 .footer {
-    margin-top: 40px;
-    color: #73869e;
-    font-size: 12px;
+    margin-top: 35px;
+    color: #884444;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
-@media(max-width: 480px) {
-    h1 { font-size: 22px; }
-    .message { font-size: 14px; }
+@keyframes blink {
+    50% { opacity: .3; }
 }
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 35px red);
+    }
+}
+
+@keyframes loading {
+    from { width: 10%; }
+    to { width: 95%; }
+}
+
 </style>
 </head>
 
 <body>
 
+<canvas id="matrix"></canvas>
+
 <div class="container">
 
-    <div class="gears">
-        <div class="gear one">⚙</div>
-        <div class="gear two">⚙</div>
+    <div class="warning">
+        ⚠ SYSTEM SECURITY ALERT ⚠
     </div>
 
-    <h1>Thông báo sự cố hệ thống</h1>
+    <div class="mask">🥷</div>
 
-    <div class="message">
-        Hiện tại <span class="highlight">máy chủ đang bị tấn công</span>,
-        vì vậy hệ thống buộc phải tạm ngưng hoạt động
-        <span class="highlight">tất cả server</span> để đảm bảo an toàn dữ liệu.
-        <br><br>
-        Đội ngũ kỹ thuật đang khẩn trương kiểm tra và khắc phục sự cố.
-        <br><br>
-        <strong>Chúng tôi thành thật xin lỗi vì sự bất tiện này!</strong>
-        Mong quý khách thông cảm và vui lòng quay lại sau.
+    <h1>SYSTEM COMPROMISED</h1>
+
+    <div class="subtitle">
+        UNAUTHORIZED ACCESS DETECTED
     </div>
 
-    <div class="loading"></div>
+    <div class="terminal">
+        <div class="terminal-title">
+            [ ROOT TERMINAL // LIVE LOG ]
+        </div>
+        <div id="code"></div>
+    </div>
 
     <div class="status">
-        ● ĐANG KHẮC PHỤC SỰ CỐ...
+        ● WARNING: SYSTEM UNDER ATTACK...
+    </div>
+
+    <div class="progress">
+        <span></span>
     </div>
 
     <div class="footer">
-        SYSTEM MAINTENANCE • PLEASE WAIT
+        CYBER SECURITY // CONNECTION UNSTABLE
     </div>
 
 </div>
 
+<script>
+
+// MATRIX EFFECT
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&@";
+const size = 15;
+let drops = [];
+
+function initMatrix() {
+    drops = Array(Math.ceil(canvas.width / size)).fill(1);
+}
+initMatrix();
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0,0,0,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "#ff1515";
+    ctx.font = size + "px monospace";
+
+    drops.forEach((y,i) => {
+        const char = chars[Math.floor(Math.random()*chars.length)];
+        ctx.fillText(char, i*size, y*size);
+
+        if(y*size > canvas.height && Math.random() > 0.975)
+            drops[i] = 0;
+
+        drops[i]++;
+    });
+}
+
+setInterval(drawMatrix, 40);
+
+// FAKE TERMINAL LOG
+const code = document.getElementById("code");
+
+const logs = [
+"> Initializing security monitor...",
+"> WARNING: Unauthorized access detected!",
+"> Remote connection detected...",
+"> Analyzing server status...",
+"> Firewall status: ALERT",
+"> Security breach simulation running...",
+"> Checking network connection...",
+"> SYSTEM ALERT: Critical warning!",
+"> Monitoring system activity...",
+"> Access control: UNDER REVIEW",
+"> Connection status: UNSTABLE..."
+];
+
+let index = 0;
+
+function addLog() {
+    const line = document.createElement("div");
+    line.textContent = logs[index % logs.length];
+    code.appendChild(line);
+
+    while(code.children.length > 7) {
+        code.removeChild(code.firstChild);
+    }
+
+    index++;
+}
+
+setInterval(addLog, 650);
+addLog();
+
+</script>
+
 </body>
 </html>
+
